@@ -1,0 +1,214 @@
+# <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Rahi ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle, #1a0000, #000000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow: hidden;
+  }
+
+  .card {
+    background: rgba(15, 0, 0, 0.9);
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    width: 350px;
+    box-shadow: 0 0 40px rgba(255, 0, 60, 0.6);
+    position: relative;
+    z-index: 2;
+  }
+
+  h1 {
+    color: #ff3b5c;
+    margin-bottom: 12px;
+    text-shadow: 0 0 10px rgba(255,0,60,0.6);
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  button {
+    padding: 10px 22px;
+    margin: 6px;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .yes {
+    background: linear-gradient(135deg, #ff2f2f, #ff6f91);
+    color: white;
+    box-shadow: 0 0 15px rgba(255,0,60,0.5);
+  }
+
+  .no {
+    background: #222;
+    color: white;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  img {
+    width: 100%;
+    border-radius: 18px;
+    margin-bottom: 15px;
+    box-shadow: 0 0 20px rgba(255,0,60,0.4);
+  }
+
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 18px;
+    color: #ff4d6d;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-900px); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- OPTIONAL MUSIC (tap screen to allow autoplay on phone) -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/03/audio_78b1c4df3a.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+  <h1>Hey Rahi 🖤</h1>
+  <p>
+    Out of everyone in this world,<br>
+    my heart chose you ❤️<br><br>
+    Will you be my Valentine?
+  </p>
+  <button class="yes" onclick="step2()">Yes, always ❤️</button>
+  <button class="no" onclick="step2()">Forever yours 🖤</button>
+</div>
+
+<script>
+function step2() {
+  document.getElementById("card").innerHTML = `
+    <h1>Tell me honestly 🖤</h1>
+    <p>
+      Are you sure you love me,<br>
+      or is love slowly fading away?
+    </p>
+    <button class="yes" onclick="step3()">I love you endlessly ❤️</button>
+    <button class="no" onclick="step3()">My love will never fade 🖤</button>
+  `;
+}
+
+function step3() {
+  document.getElementById("card").innerHTML = `
+    <h1>Your Valentine Gifts 🎁</h1>
+    <p>You can open all three, my love 💕</p>
+    <button class="yes" onclick="gift1()">🌹 Rose Bouquet</button>
+    <button class="yes" onclick="gift2()">💌 Love Letter</button>
+    <button class="yes" onclick="gift3()">📜 3 Rules Pass</button>
+    <br><br>
+    <button class="no" onclick="final()">Continue ❤️</button>
+  `;
+}
+
+function gift1() {
+  document.getElementById("card").innerHTML = `
+    <h1>🌹 For My Favorite Person</h1>
+    <img src="https://media.giphy.com/media/l4FGvWYLqxDq15tM0/giphy.gif">
+    <p>
+      This bouquet is for the man<br>
+      who holds my heart 🖤❤️<br>
+      Thank you for being the best boyfriend ever.
+    </p>
+    <button class="yes" onclick="step3()">Back to Gifts 🎁</button>
+  `;
+}
+
+function gift2() {
+  document.getElementById("card").innerHTML = `
+    <h1>💌 My Heart, In Words</h1>
+    <p>
+      Thank you for coming into my life and making it so unbelievably beautiful.
+      I truly believe fate brought us together—from two different corners of the world
+      to one perfect moment.<br><br>
+
+      I never imagined I’d meet an American guy and end up falling this deeply in love,
+      yet here we are, and my heart has never felt more at home.<br><br>
+
+      I never want to lose what we have, and I never want to stop loving you or
+      making you feel like the luckiest person in the world—because that’s exactly
+      how you make me feel every single day.<br><br>
+
+      Here’s to our first Valentine’s together,
+      and to a lifetime of love, laughter,
+      and choosing each other again and again.<br><br>
+
+      I love you so much, baby—forever and always. ❤️✨
+    </p>
+    <button class="yes" onclick="step3()">Back to Gifts 🎁</button>
+  `;
+}
+
+function gift3() {
+  document.getElementById("card").innerHTML = `
+    <h1>📜 A Promise Pass</h1>
+    <p>
+      You get to make <strong>three rules</strong><br>
+      for us this year 💕<br><br>
+      Use them wisely…<br>
+      because my heart already belongs to you 😌❤️
+    </p>
+    <button class="yes" onclick="step3()">Back to Gifts 🎁</button>
+  `;
+}
+
+function final() {
+  document.getElementById("card").innerHTML = `
+    <h1>Forever Yours 🖤❤️</h1>
+    <p>
+      I love you more than words,<br>
+      more than distance,<br>
+      more than time.<br><br>
+
+      I’m so grateful we found each other<br>
+      and turned nowhere into everything.
+    </p>
+  `;
+}
+
+// Floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.fontSize = (14 + Math.random() * 14) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 350);
+</script>
+
+</body>
+</html>
