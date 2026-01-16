@@ -1,8 +1,11 @@
-# <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>For Rahi ❤️</title>
+
+<!-- Romantic Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 
 <style>
   body {
@@ -12,31 +15,33 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    font-family: 'Poppins', sans-serif;
     color: white;
     overflow: hidden;
+    font-family: 'Playfair Display', serif;
   }
 
   .card {
-    background: rgba(15, 0, 0, 0.9);
+    background: rgba(15, 0, 0, 0.92);
     padding: 30px;
     border-radius: 25px;
     text-align: center;
-    width: 350px;
-    box-shadow: 0 0 40px rgba(255, 0, 60, 0.6);
+    width: 360px;
+    box-shadow: 0 0 45px rgba(255, 0, 60, 0.6);
     position: relative;
     z-index: 2;
   }
 
   h1 {
-    color: #ff3b5c;
-    margin-bottom: 12px;
-    text-shadow: 0 0 10px rgba(255,0,60,0.6);
+    font-family: 'Dancing Script', cursive;
+    font-size: 34px;
+    color: #ff4d6d;
+    margin-bottom: 15px;
+    text-shadow: 0 0 12px rgba(255, 77, 109, 0.6);
   }
 
   p {
     font-size: 15px;
-    line-height: 1.6;
+    line-height: 1.7;
     margin-bottom: 20px;
   }
 
@@ -69,7 +74,7 @@
     width: 100%;
     border-radius: 18px;
     margin-bottom: 15px;
-    box-shadow: 0 0 20px rgba(255,0,60,0.4);
+    box-shadow: 0 0 25px rgba(255,0,60,0.4);
   }
 
   .heart {
@@ -91,25 +96,24 @@
 
 <body>
 
-<!-- OPTIONAL MUSIC (tap screen to allow autoplay on phone) -->
-<audio autoplay loop>
-  <source src="https://cdn.pixabay.com/download/audio/2022/10/03/audio_78b1c4df3a.mp3" type="audio/mpeg">
-</audio>
-
-<div class="card" id="card">
-  <h1>Hey Rahi 🖤</h1>
-  <p>
-    Out of everyone in this world,<br>
-    my heart chose you ❤️<br><br>
-    Will you be my Valentine?
-  </p>
-  <button class="yes" onclick="step2()">Yes, always ❤️</button>
-  <button class="no" onclick="step2()">Forever yours 🖤</button>
-</div>
+<div class="card" id="card"></div>
 
 <script>
+function step1() {
+  card.innerHTML = `
+    <h1>Hey Rahi 🖤</h1>
+    <p>
+      Out of everyone in this world,<br>
+      my heart chose you ❤️<br><br>
+      Will you be my Valentine?
+    </p>
+    <button class="yes" onclick="step2()">Yes, always ❤️</button>
+    <button class="no" onclick="step2()">Forever yours 🖤</button>
+  `;
+}
+
 function step2() {
-  document.getElementById("card").innerHTML = `
+  card.innerHTML = `
     <h1>Tell me honestly 🖤</h1>
     <p>
       Are you sure you love me,<br>
@@ -117,36 +121,39 @@ function step2() {
     </p>
     <button class="yes" onclick="step3()">I love you endlessly ❤️</button>
     <button class="no" onclick="step3()">My love will never fade 🖤</button>
+    <br><br>
+    <button class="no" onclick="step1()">⬅ Back</button>
   `;
 }
 
 function step3() {
-  document.getElementById("card").innerHTML = `
+  card.innerHTML = `
     <h1>Your Valentine Gifts 🎁</h1>
     <p>You can open all three, my love 💕</p>
     <button class="yes" onclick="gift1()">🌹 Rose Bouquet</button>
     <button class="yes" onclick="gift2()">💌 Love Letter</button>
     <button class="yes" onclick="gift3()">📜 3 Rules Pass</button>
     <br><br>
+    <button class="no" onclick="step2()">⬅ Back</button>
     <button class="no" onclick="final()">Continue ❤️</button>
   `;
 }
 
 function gift1() {
-  document.getElementById("card").innerHTML = `
-    <h1>🌹 For My Favorite Person</h1>
-    <img src="https://media.giphy.com/media/l4FGvWYLqxDq15tM0/giphy.gif">
+  card.innerHTML = `
+    <h1>🌹 For the Best Boyfriend</h1>
+    <img src="https://images.unsplash.com/photo-1526045612212-70caf35c14df?auto=format&fit=crop&w=800&q=80">
     <p>
-      This bouquet is for the man<br>
-      who holds my heart 🖤❤️<br>
-      Thank you for being the best boyfriend ever.
+      This rose bouquet is for you,<br>
+      for being the best boyfriend ever 🖤❤️<br><br>
+      Thank you for loving me the way you do.
     </p>
-    <button class="yes" onclick="step3()">Back to Gifts 🎁</button>
+    <button class="yes" onclick="step3()">⬅ Back to Gifts</button>
   `;
 }
 
 function gift2() {
-  document.getElementById("card").innerHTML = `
+  card.innerHTML = `
     <h1>💌 My Heart, In Words</h1>
     <p>
       Thank you for coming into my life and making it so unbelievably beautiful.
@@ -160,18 +167,14 @@ function gift2() {
       making you feel like the luckiest person in the world—because that’s exactly
       how you make me feel every single day.<br><br>
 
-      Here’s to our first Valentine’s together,
-      and to a lifetime of love, laughter,
-      and choosing each other again and again.<br><br>
-
       I love you so much, baby—forever and always. ❤️✨
     </p>
-    <button class="yes" onclick="step3()">Back to Gifts 🎁</button>
+    <button class="yes" onclick="step3()">⬅ Back to Gifts</button>
   `;
 }
 
 function gift3() {
-  document.getElementById("card").innerHTML = `
+  card.innerHTML = `
     <h1>📜 A Promise Pass</h1>
     <p>
       You get to make <strong>three rules</strong><br>
@@ -179,21 +182,20 @@ function gift3() {
       Use them wisely…<br>
       because my heart already belongs to you 😌❤️
     </p>
-    <button class="yes" onclick="step3()">Back to Gifts 🎁</button>
+    <button class="yes" onclick="step3()">⬅ Back to Gifts</button>
   `;
 }
 
 function final() {
-  document.getElementById("card").innerHTML = `
+  card.innerHTML = `
     <h1>Forever Yours 🖤❤️</h1>
     <p>
-      I love you more than words,<br>
-      more than distance,<br>
-      more than time.<br><br>
-
+      Thank you for being there in my life.<br>
       I’m so grateful we found each other<br>
-      and turned nowhere into everything.
+      and turned nowhere into everything.<br><br>
+      Happy Valentine’s, my love.
     </p>
+    <button class="yes" onclick="step3()">⬅ Back</button>
   `;
 }
 
@@ -205,9 +207,12 @@ setInterval(() => {
   heart.style.left = Math.random() * window.innerWidth + "px";
   heart.style.fontSize = (14 + Math.random() * 14) + "px";
   document.body.appendChild(heart);
-
   setTimeout(() => heart.remove(), 6000);
-}, 350);
+}, 400);
+
+// Start
+const card = document.getElementById("card");
+step1();
 </script>
 
 </body>
